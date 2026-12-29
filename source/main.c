@@ -15,11 +15,11 @@ typedef struct
     char *buf;
     int pos;
     int cap;
-} BufferSink;
+} buffer_sink;
 
-int appendToBuffer(const char *data, int len, void *userData);
-int getSaves();
-int getLocalSaves();
+int append_to_buffer(const char *data, int len, void *user_data);
+int get_saves();
+int get_local_saves();
 
 
 int main(void)
@@ -57,7 +57,7 @@ int main(void)
     }
     iprintf("Wifi connection established\n");
 
-    Config cfg = {0};
+    config cfg = {0};
     if (config_load(&cfg) != 0)
     {
         while (config_prompt(&cfg) != 0)
@@ -69,13 +69,13 @@ int main(void)
 
     conn_set(cfg.host, cfg.port);
 
-    getSaves();
+    get_saves();
 
-    drawMenu();
+    draw_menu();
 
     while (pmMainLoop())
     {
-        int result = updateMenu();
+        int result = update_menu();
         swiWaitForVBlank();
         int keys = keysDown();
         if (keys & KEY_SELECT)
@@ -86,8 +86,8 @@ int main(void)
                 config_save(&cfg);
                 conn_set(cfg.host, cfg.port);
             }
-            getSaves();
-            drawMenu();
+            get_saves();
+            draw_menu();
         }
         if (keys & KEY_START) break;
     }
@@ -96,7 +96,7 @@ int main(void)
 }
 
 
-int getLocalSaves()
+int get_local_saves()
 {
     struct dirent *pent;
     DIR* pdir = opendir("/roms/nds");
@@ -109,7 +109,7 @@ int getLocalSaves()
     }
 
 
-    DynArray arrStruct = initDynArray(5);
+    dyn_array arrStruct = init_dyn_array(5);
     if (arrStruct.arr == NULL)
     {
         iprintf("Realloc failed\n");
@@ -118,19 +118,19 @@ int getLocalSaves()
 
     while ((pent = readdir(pdir)) != NULL)
     {
-        appendDynArray(&arrStruct, pent->d_name);
+        append_dyn_array(&arrStruct, pent->d_name);
     }
-    populateSaves((const char * const *)arrStruct.arr, arrStruct.size);
+    populate_saves((const char * const *)arrStruct.arr, arrStruct.size);
 
-    freeDynArray(&arrStruct);
+    free_dyn_array(&arrStruct);
     closedir(pdir);
     return 0;
 }
 
 
-int appendToBuffer(const char *data, int len, void *userData)
+int append_to_buffer(const char *data, int len, void *user_data)
 {
-    BufferSink *sink = (BufferSink *)userData;
+    buffer_sink *sink = (buffer_sink *)user_data;
     if (sink->pos + len < sink->cap)
     {
         memcpy(sink->buf + sink->pos, data, len);
@@ -145,7 +145,7 @@ int appendToBuffer(const char *data, int len, void *userData)
     return 0;
 }
 
-int getSaves()
+int get_saves()
 {
     if (conn_ensure_ready() == -1) return -1;
 
@@ -164,35 +164,35 @@ int getSaves()
 
     if (conn_send(request, (size_t)n) == -1) return -1;
 
-    static char listBuf[2096];
-    BufferSink sink = {listBuf, 0, sizeof(listBuf)};
-    ResponseInfo info;
+    static char list_buf[2096];
+    buffer_sink sink = {list_buf, 0, sizeof(list_buf)};
+    response_info info;
     // Make sure listBuf does not contain old data
-    listBuf[0] = '\0';
-    if (conn_recv(&info, appendToBuffer, &sink) == -1)
+    list_buf[0] = '\0';
+    if (conn_recv(&info, append_to_buffer, &sink) == -1)
     {
         iprintf("Error receiving response from server\n");
         return -1;
     }
 
 
-    DynArray arrStruct = initDynArray(5);
+    dyn_array arrStruct = init_dyn_array(5);
     if (arrStruct.arr == NULL)
     {
         iprintf("Realloc failed\n");
         return -1;
     }
 
-    char *token = strtok(listBuf, "\r\n");
+    char *token = strtok(list_buf, "\r\n");
     while (token != NULL)
     {
-        appendDynArray(&arrStruct, token);
+        append_dyn_array(&arrStruct, token);
 
         token = strtok(nullptr, "\r\n");
     }
 
-    populateSaves((const char * const *)arrStruct.arr, arrStruct.size);
+    populate_saves((const char * const *)arrStruct.arr, arrStruct.size);
 
-    freeDynArray(&arrStruct);
+    free_dyn_array(&arrStruct);
     return 0;
 }

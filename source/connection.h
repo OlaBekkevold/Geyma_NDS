@@ -16,18 +16,18 @@ extern connection_t g_conn;
 
 typedef struct
 {
-    int statusCode;
-    int contentLength;
-} ResponseInfo;
+    int status_code;
+    int content_length;
+} response_info;
 
-typedef int (*BodyChunkHandler)(const char *data, int len, void *userData);
+typedef int (*body_chunk_handler)(const char *data, int len, void *user_data);
 
 void conn_set(const char* host, unsigned short port);
 int conn_init();
 int conn_ensure_ready(void);
 void conn_close(void);
 int conn_send(const void *data, size_t len);
-int conn_recv(ResponseInfo *info, BodyChunkHandler handler, void *userData);
+int conn_recv(response_info *info, body_chunk_handler handler, void *user_data);
 
 
 #endif

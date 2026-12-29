@@ -5,13 +5,13 @@
 
 typedef struct
 {
-    char saveNames[MAX_SAVES][64];
-    int saveCount;
-    int currentIndex;
-} SaveMenu;
+    char save_names[MAX_SAVES][64];
+    int save_count;
+    int current_index;
+} save_menu;
 
-void drawMenu();
-int updateMenu();
-int populateSaves(const char * const *saves, int count);
+void draw_menu();
+int update_menu();
+int populate_saves(const char * const *saves, int count);
 
 #endif //GEYMA_NDS_SAVEMENU_H

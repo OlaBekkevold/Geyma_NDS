@@ -5,55 +5,56 @@
 
 // DYNAMIC ARRAY OF STRINGS
 
-DynArray initDynArray(const int capacity)
+dyn_array init_dyn_array(const int capacity)
 {
     char **arr = calloc(capacity, sizeof(char *));
     if (arr == NULL)
     {
         iprintf("Calloc failed\n");
-        return (DynArray){.arr = NULL, .capacity = 0, .size = 0};
+        return (dyn_array){.arr = NULL, .capacity = 0, .size = 0};
     }
-    return (DynArray){arr, capacity, 0};
+    return (dyn_array){arr, capacity, 0};
 }
 
-int appendDynArray(DynArray *arrStruct, const char *str)
+int append_dyn_array(dyn_array *arr_struct, const char *str)
 {
 
-    if (arrStruct->size >= arrStruct->capacity)
+    if (arr_struct->size >= arr_struct->capacity)
     {
-        arrStruct->capacity *= 2;
-        char **tmp = realloc(arrStruct->arr, arrStruct->capacity * sizeof(char *));
+        arr_struct->capacity *= 2;
+        char **tmp = realloc(arr_struct->arr, arr_struct->capacity * sizeof(char *));
         if (tmp == NULL)
         {
             iprintf("Realloc failed\n");
-            for (int i = 0; i < arrStruct->size; i++)
+            for (int i = 0; i < arr_struct->size; i++)
             {
-                free((arrStruct->arr)[i]);
+                free((arr_struct->arr)[i]);
             }
-            free(arrStruct->arr);
+            free(arr_struct->arr);
             return -1;
         }
-        arrStruct->arr = tmp;
+        arr_struct->arr = tmp;
     }
-    (arrStruct->arr)[arrStruct->size] = strdup(str);
-    (arrStruct->size)++;
+    (arr_struct->arr)[arr_struct->size] = strdup(str);
+    (arr_struct->size)++;
     return 0;
 }
 
-void freeDynArray(DynArray *arrStruct)
+void free_dyn_array(dyn_array *arr_struct)
 {
-    for (int i = 0; i < arrStruct->size; i++)
+    for (int i = 0; i < arr_struct->size; i++)
     {
-        free(arrStruct->arr[i]);
+        free(arr_struct->arr[i]);
     }
-    free(arrStruct->arr);
+    free(arr_struct->arr);
     // Nulling to prevent use-after-free and double-free bugs
-    arrStruct->arr = NULL;
-    arrStruct->capacity = 0;
-    arrStruct->size = 0;
+    arr_struct->arr = NULL;
+    arr_struct->capacity = 0;
+    arr_struct->size = 0;
 }
 
-// TODO: Change to an implementation that handles special keyboard presses like backspace correctly
+// KEYBOARD
+
 void on_key_press(int key)
 {
     if (key > 0) iprintf("%c", key);

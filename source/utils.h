@@ -6,11 +6,11 @@ typedef struct
     char **arr;
     int capacity;
     int size;
-} DynArray;
+} dyn_array;
 
-DynArray initDynArray(int capacity);
-int appendDynArray(DynArray *arrStruct, const char *str);
-void freeDynArray(DynArray *arrStruct);
+dyn_array init_dyn_array(int capacity);
+int append_dyn_array(dyn_array *arr_struct, const char *str);
+void free_dyn_array(dyn_array *arr_struct);
 
 void on_key_press(int key);
 

@@ -94,67 +94,67 @@ int conn_send(const void* data, size_t len)
     return 0;
 }
 
-int conn_recv(ResponseInfo *info, BodyChunkHandler handler, void *userData)
+int conn_recv(response_info *info, body_chunk_handler handler, void *user_data)
 {
-    static char headerBuffer[1024];
-    int headerLen = 0;
-    int recvdLen;
-    char *bodyStart = nullptr;
+    static char header_buffer[1024];
+    int header_len = 0;
+    int recvd_len;
+    char *body_start = nullptr;
 
-    while ((recvdLen = recv(g_conn.sockfd, headerBuffer + headerLen, sizeof(headerBuffer) - 1 - headerLen, 0)) > 0)
+    while ((recvd_len = recv(g_conn.sockfd, header_buffer + header_len, sizeof(header_buffer) - 1 - header_len, 0)) > 0)
     {
-        headerLen += recvdLen;
-        headerBuffer[headerLen] = 0;
+        header_len += recvd_len;
+        header_buffer[header_len] = 0;
 
-        bodyStart = strstr(headerBuffer, "\r\n\r\n");
-        if (bodyStart)
+        body_start = strstr(header_buffer, "\r\n\r\n");
+        if (body_start)
         {
-            bodyStart += 4;
+            body_start += 4;
             break;
         }
-        if (headerLen >= (int)sizeof(headerBuffer) - 1)
+        if (header_len >= (int)sizeof(header_buffer) - 1)
         {
             iprintf("Header too large\n");
             return -1;
         }
 
     }
-    if (!bodyStart)
+    if (!body_start)
     {
         iprintf("Failed to find end of header\n");
         return -1;
     }
 
-    info->contentLength = 0;
-    char *cl = strstr(headerBuffer, "Content-Length:");
+    info->content_length = 0;
+    char *cl = strstr(header_buffer, "Content-Length:");
     if (cl)
     {
-        info->contentLength = atoi(cl + 16);
+        info->content_length = atoi(cl + 16);
     } else
     {
         iprintf("Content-Length not found\n");
         return -1;
     }
 
-    int alreadyRecvd = headerLen - (bodyStart - headerBuffer);
-    if (alreadyRecvd > 0)
+    int already_recvd = header_len - (body_start - header_buffer);
+    if (already_recvd > 0)
     {
-       if (handler(bodyStart, alreadyRecvd, userData) == -1) return -1;
+       if (handler(body_start, already_recvd, user_data) == -1) return -1;
     }
 
-    int bodyRecvd = alreadyRecvd;
+    int body_recvd = already_recvd;
     char chunk[512];
-    int chunkLen = 0;
-    while (bodyRecvd < info->contentLength)
+    int chunk_len = 0;
+    while (body_recvd < info->content_length)
     {
-        chunkLen = recv(g_conn.sockfd, chunk, sizeof(chunk), 0);
-        if (chunkLen <= 0) break;
-        if (handler(chunk, chunkLen, userData) == -1) return -1;
-        bodyRecvd += chunkLen;
+        chunk_len = recv(g_conn.sockfd, chunk, sizeof(chunk), 0);
+        if (chunk_len <= 0) break;
+        if (handler(chunk, chunk_len, user_data) == -1) return -1;
+        body_recvd += chunk_len;
 
     }
 
-    return bodyRecvd == info->contentLength ? 0 : -1;
+    return body_recvd == info->content_length ? 0 : -1;
 
 
 }

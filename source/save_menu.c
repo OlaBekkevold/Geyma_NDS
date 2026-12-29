@@ -2,66 +2,66 @@
 #include "nds.h"
 #include "stdio.h"
 
-static SaveMenu menu;
+static save_menu menu;
 
-int populateSaves(const char * const *saves, int count)
+int populate_saves(const char * const *saves, int count)
 {
     
-    menu.currentIndex = 0;
-    menu.saveCount = count;
+    menu.current_index = 0;
+    menu.save_count = count;
 
-    if (menu.saveCount > MAX_SAVES)
+    if (menu.save_count > MAX_SAVES)
     {
-        menu.saveCount = MAX_SAVES;
+        menu.save_count = MAX_SAVES;
     }
 
-    for (int i = 0; i < menu.saveCount; i++)
+    for (int i = 0; i < menu.save_count; i++)
     {
-        strcpy(menu.saveNames[i], saves[i]);
+        strcpy(menu.save_names[i], saves[i]);
     }
 
     return 0;
 }
 
-void drawMenu()
+void draw_menu()
 {
     consoleClear();
-    for (int i = 0; i < menu.saveCount; i++)
+    for (int i = 0; i < menu.save_count; i++)
     {
-        if (i == menu.currentIndex)
+        if (i == menu.current_index)
         {
-            iprintf("> %d. %s\n", i+1, menu.saveNames[i]);
+            iprintf("> %d. %s\n", i+1, menu.save_names[i]);
         } else
         {
-            iprintf("  %d. %s\n", i+1, menu.saveNames[i]);
+            iprintf("  %d. %s\n", i+1, menu.save_names[i]);
         }
 
     }
 }
 
-int updateMenu()
+int update_menu()
 {
     scanKeys();
-    int kDown = keysDown();
+    int k_down = keysDown();
 
-    if (kDown & KEY_UP)
+    if (k_down & KEY_UP)
     {
-        menu.currentIndex--;
-        if (menu.currentIndex < 0)
+        menu.current_index--;
+        if (menu.current_index < 0)
         {
-            menu.currentIndex = menu.saveCount - 1;
+            menu.current_index = menu.save_count - 1;
         }
-        drawMenu();
+        draw_menu();
     }
 
-    if (kDown & KEY_DOWN)
+    if (k_down & KEY_DOWN)
     {
-        menu.currentIndex++;
-        if (menu.currentIndex >= menu.saveCount)
+        menu.current_index++;
+        if (menu.current_index >= menu.save_count)
         {
-            menu.currentIndex = 0;
+            menu.current_index = 0;
         }
-        drawMenu();
+        draw_menu();
     }
 
     return -2;

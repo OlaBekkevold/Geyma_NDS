@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-int config_load(Config *cfg)
+int config_load(config *cfg)
 {
     FILE *fp = fopen(CONFIG_PATH, "r");
     if (!fp) return -1;
@@ -28,7 +28,7 @@ int config_load(Config *cfg)
     return found == 3 ? 0 : -1;
 }
 
-int config_save(const Config *cfg)
+int config_save(const config *cfg)
 {
     FILE *fp = fopen(CONFIG_PATH, "w");
     if (!fp) return -1;
@@ -37,9 +37,9 @@ int config_save(const Config *cfg)
 }
 
 
-int config_prompt(Config *cfg)
+int config_prompt(config *cfg)
 {
-    // Extra size for port, new line and null-terminator
+    // Extra 8 for port, new line and null-terminator
     char input[HOST_MAX + 8];
 
     iprintf("Server (host or host:port):\n");
@@ -48,7 +48,7 @@ int config_prompt(Config *cfg)
     keyboardHide();
     if (!ok) return -1;
 
-    // Check that the input fits by checking for \n
+    // Check that the input fits by checking for new line
     char *nl = strchr(input, '\n');
     if (nl == NULL) {
         int c;

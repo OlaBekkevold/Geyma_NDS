@@ -8,10 +8,10 @@ typedef struct
 {
     char host[HOST_MAX];
     unsigned int port;
-} Config;
+} config;
 
-int config_load(Config *cfg);
-int config_save(const Config *cfg);
-int config_prompt(Config *cfg);
+int config_load(config *cfg);
+int config_save(const config *cfg);
+int config_prompt(config *cfg);
 
 #endif
