@@ -1,5 +1,5 @@
-#ifndef HTTPGET_UTILS_H
-#define HTTPGET_UTILS_H
+#ifndef GEYMA_NDS_UTILS_H
+#define GEYMA_NDS_UTILS_H
 
 typedef struct
 {
@@ -14,4 +14,4 @@ void freeDynArray(DynArray *arrStruct);
 
 void on_key_press(int key);
 
-#endif //HTTPGET_UTILS_H
+#endif //GEYMA_NDS_UTILS_H

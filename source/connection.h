@@ -1,5 +1,5 @@
-#ifndef HTTPGET_CONNECTION_H
-#define HTTPGET_CONNECTION_H
+#ifndef GEYMA_NDS_CONNECTION_H
+#define GEYMA_NDS_CONNECTION_H
 #include <stddef.h>
 
 typedef enum { CONN_DOWN, CONN_UP, CONN_RECONNECTING } conn_state_t;

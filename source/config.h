@@ -1,5 +1,5 @@
-#ifndef HTTPGET_CONFIG_H
-#define HTTPGET_CONFIG_H
+#ifndef GEYMA_NDS_CONFIG_H
+#define GEYMA_NDS_CONFIG_H
 
 #define CONFIG_PATH "/dssync.ini"
 #define HOST_MAX 64

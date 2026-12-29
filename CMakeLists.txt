@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(httpget C CXX)
+project(geyma_nds C CXX)
 
 set(CMAKE_C_COMPILER /opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc)
 set(CMAKE_CXX_COMPILER /opt/devkitpro/devkitARM/bin/arm-none-eabi-g++)
@@ -14,12 +14,13 @@ include_directories(/opt/devkitpro/devkitARM/arm-none-eabi/include)
 include_directories(/opt/devkitpro/calico/include)
 
 file(GLOB_RECURSE SOURCES "source/*.c" "source/*.cpp" "*.c" "*.cpp")
-add_executable(httpget ${SOURCES}
+add_executable(geyma_nds ${SOURCES}
         source/connection.h
         source/connection.c
-        source/saveMenu.h
-        source/saveMenu.c
+        source/save_menu.h
+        source/save_menu.c
         source/utils.h
         source/utils.c
         source/config.h
-        source/config.c)
+        source/config.c
+)

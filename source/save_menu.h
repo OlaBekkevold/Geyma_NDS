@@ -1,5 +1,5 @@
-#ifndef HTTPGET_SAVEMENU_H
-#define HTTPGET_SAVEMENU_H
+#ifndef GEYMA_NDS_SAVEMENU_H
+#define GEYMA_NDS_SAVEMENU_H
 
 #define MAX_SAVES 10
 
@@ -14,4 +14,4 @@ void drawMenu();
 int updateMenu();
 int populateSaves(const char * const *saves, int count);
 
-#endif //HTTPGET_SAVEMENU_H
+#endif //GEYMA_NDS_SAVEMENU_H

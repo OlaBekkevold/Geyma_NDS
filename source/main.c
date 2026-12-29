@@ -1,5 +1,5 @@
 #include "connection.h"
-#include "saveMenu.h"
+#include "save_menu.h"
 #include "utils.h"
 #include "config.h"
 #include <nds.h>
